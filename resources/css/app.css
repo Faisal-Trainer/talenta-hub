@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+    /* ── Primary (Purple) ── */
+    --color-primary-50: #fbf4ff;
+    --color-primary-100: #f5e6ff;
+    --color-primary-200: #edd1ff;
+    --color-primary-300: #e0adff;
+    --color-primary-400: #cd78ff;
+    --color-primary-500: #ba45ff;
+    --color-primary-600: #a921fc;
+    --color-primary-700: #9311df;
+    --color-primary-800: #7b13b6;
+    --color-primary-900: #5e1087;
+    --color-primary-950: #46006d;
+
+    /* ── Accent (Amber/Gold) ── */
+    --color-accent-50: #fff8eb;
+    --color-accent-100: #feeac7;
+    --color-accent-200: #fdd28a;
+    --color-accent-300: #fcbb4d;
+    --color-accent-400: #fbab24;
+    --color-accent-500: #f59e0b;
+    --color-accent-600: #d98b06;
+    --color-accent-700: #b47409;
+    --color-accent-800: #92610e;
+    --color-accent-900: #78510f;
+    --color-accent-950: #452c03;
+
+    /* ── Background ── */
+    --color-bg-light: #e8e8e8;
+    --color-bg-dark: #212121;
+
+    /* ══════════════════════════════
+       GRADIENTS
+    ══════════════════════════════ */
+
+    /* Royal — purple dalam ke terang, cocok untuk hero button atau badge */
+    --gradient-royal: linear-gradient(135deg, #46006d, #a921fc, #cd78ff);
+
+    /* Dusk — purple ke biru gelap, cocok untuk section background */
+    --gradient-dusk: linear-gradient(135deg, #1a003d, #46006d, #1e1060);
+
+    /* Gold Rush — amber ke kuning, cocok untuk CTA atau highlight */
+    --gradient-gold: linear-gradient(135deg, #f59e0b, #fbab24, #fdd28a);
+
+    /* Aurora — purple ke teal, unexpected tapi fresh */
+    --gradient-aurora: linear-gradient(135deg, #46006d, #7b13b6, #0f766e);
+
+    /* Neon Glow — purple muda ke pink, buat aksen neon */
+    --gradient-neon: linear-gradient(135deg, #ba45ff, #f472b6, #cd78ff);
+
+    /* Twilight — biru malam ke purple, cocok untuk dark section */
+    --gradient-twilight: linear-gradient(180deg, #0f0c29, #302b63, #46006d);
+
+    /* Crown — purple + gold, cocok untuk elemen premium/highlight */
+    --gradient-crown: linear-gradient(135deg, #46006d, #9311df, #f59e0b);
+
+    /* ══════════════════════════════
+       ORB / RADIAL GRADIENTS
+    ══════════════════════════════ */
+
+    /* Purple orb — buat blob dekoratif background */
+    --orb-purple: radial-gradient(
+        circle,
+        #a921fc55,
+        #46006d22,
+        transparent 70%
+    );
+
+    /* Gold orb — buat blob aksen */
+    --orb-gold: radial-gradient(circle, #f59e0b44, #d98b0622, transparent 70%);
+
+    /* Dual orb — purple + gold, buat hero background yang dramatis */
+    --orb-dual:
+        radial-gradient(ellipse at 30% 40%, #a921fc33, transparent 60%),
+        radial-gradient(ellipse at 70% 60%, #f59e0b22, transparent 60%);
+
+    /* ══════════════════════════════
+       SHADOWS BERWARNA
+    ══════════════════════════════ */
+
+    /* Shadow ungu — buat card hover atau button */
+    --shadow-purple: 0 8px 32px rgba(169, 33, 252, 0.35);
+    --shadow-purple-lg: 0 20px 60px rgba(70, 0, 109, 0.5);
+
+    /* Shadow gold — buat elemen accent */
+    --shadow-gold: 0 8px 32px rgba(245, 158, 11, 0.3);
+
+    /* Glow — neon purple, cocok untuk dark mode element */
+    --shadow-glow:
+        0 0 40px rgba(186, 69, 255, 0.6), 0 0 80px rgba(169, 33, 252, 0.3);
+}
+
+
+[x-cloak] {
+    display: none;
+}
