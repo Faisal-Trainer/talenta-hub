@@ -91,8 +91,3 @@
     --shadow-glow:
         0 0 40px rgba(186, 69, 255, 0.6), 0 0 80px rgba(169, 33, 252, 0.3);
 }
-
-
-[x-cloak] {
-    display: none;
-}
