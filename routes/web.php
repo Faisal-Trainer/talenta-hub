@@ -31,4 +31,10 @@ Route::middleware([
             'benefits' => \App\Models\Benefit::all(),
         ]);
     })->name('dashboard');
+
+    Route::get('/about', function () {
+        return view('pages.about');
+    })->name('about');
+
+    Route::get('/projects', [\App\Http\Controllers\ProjectController::class, 'index'])->name('projects.index');
 });

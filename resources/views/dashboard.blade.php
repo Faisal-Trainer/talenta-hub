@@ -10,7 +10,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-12 bg-gradient-to-br from-indigo-50 to-purple-100 min-h-screen">
+    <div class="py-12 bg-linear-to-br from-indigo-50 to-purple-100 min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             <!-- Profil Singkat & Status -->
@@ -46,11 +46,11 @@
                 </div>
 
                 <div class="text-right flex space-x-6">
-                    <div class="text-center bg-white/50 px-6 py-3 rounded-2xl shadow-sm border border-white/60">
+                    <div class="text-center bg-white/50 px-6 py-3 rounded-2xl shadow-xs border border-white/60">
                         <p class="text-sm text-gray-500 font-semibold uppercase tracking-wider">Level</p>
                         <p class="text-2xl font-black text-gray-800">{{ $user->level }}</p>
                     </div>
-                    <div class="text-center bg-white/50 px-6 py-3 rounded-2xl shadow-sm border border-white/60">
+                    <div class="text-center bg-white/50 px-6 py-3 rounded-2xl shadow-xs border border-white/60">
                         <p class="text-sm text-purple-500 font-semibold uppercase tracking-wider">Reputasi (EXP)</p>
                         <p class="text-2xl font-black text-purple-700">{{ number_format($user->exp) }}</p>
                     </div>
@@ -61,7 +61,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Merit Wallet -->
                 <div
-                    class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden transform transition hover:-translate-y-1">
+                    class="bg-linear-to-r from-indigo-500 to-purple-600 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden transform transition hover:-translate-y-1">
                     <div
                         class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white opacity-10 mix-blend-overlay">
                     </div>
@@ -85,7 +85,7 @@
 
                 <!-- Cash Wallet -->
                 <div
-                    class="bg-gradient-to-r from-emerald-400 to-teal-500 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden transform transition hover:-translate-y-1">
+                    class="bg-linear-to-r from-emerald-400 to-teal-500 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden transform transition hover:-translate-y-1">
                     <div
                         class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white opacity-10 mix-blend-overlay">
                     </div>
@@ -163,7 +163,7 @@
 
                             @forelse($projects as $project)
                                 <div
-                                    class="bg-white hover:bg-indigo-50 transition p-5 rounded-2xl shadow-sm border border-gray-100 mb-4">
+                                    class="bg-white hover:bg-indigo-50 transition p-5 rounded-2xl shadow-xs border border-gray-100 mb-4">
                                     <div class="flex justify-between items-start">
                                         <div>
                                             <p class="text-xs text-indigo-600 font-semibold mb-1">
@@ -274,7 +274,7 @@
                         <div class="space-y-4">
 
                             <div
-                                class="bg-gradient-to-br from-gray-50 to-white p-4 rounded-2xl border border-gray-100 hover:shadow-md transition">
+                                class="bg-linear-to-br from-gray-50 to-white p-4 rounded-2xl border border-gray-100 hover:shadow-md transition">
                                 <div class="flex items-center space-x-3 mb-2">
                                     <div class="p-2 bg-purple-100 rounded-lg">
                                         <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
