@@ -35,6 +35,8 @@ Route::middleware([
     Route::get('/about', function () {
         return view('pages.about');
     })->name('about');
-
+    Route::get('/project', function () {
+        return view('pages.projects.index');
+    })->name('project');
     Route::get('/projects', [\App\Http\Controllers\ProjectController::class, 'index'])->name('projects.index');
 });
