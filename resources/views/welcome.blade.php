@@ -7,24 +7,32 @@
     <title>Bangsal - Kolaborasi Talent & UMKM</title>
 
     {{-- SEO Primary --}}
-    <meta name="description" content="@yield('meta_description', 'Default description')" />
-    <meta name="keywords" content="@yield('meta_keywords', 'default, keywords')" />
+    <meta name="description"
+        content="Bangsal menghubungkan Talent freelance dan UMKM Indonesia untuk tumbuh bersama lewat kolaborasi nyata, sistem reputasi, dan pembayaran aman." />
+    <meta name="keywords"
+        content="platform freelance indonesia, kolaborasi talent UMKM, cari freelancer, cari proyek, bangsal, merit point, reputasi freelancer" />
     <meta name="author" content="Muhammad Faishal">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="@yield('canonical', url()->current())" />
+    <link rel="canonical" href="{{ url()->current() }}" />
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="@yield('og_title', 'Default OG Title')" />
-    <meta property="og:description" content="@yield('og_description', 'Default OG Description')" />
-    <meta property="og:url" content="@yield('og_url', url()->current())" />
-    <meta property="og:image" content=" {{ asset('img/loggo.webp') }}" />
+    <meta property="og:title" content="Bangsal — Kolaborasi Talent & UMKM Indonesia" />
+    <meta property="og:description"
+        content="Temukan kerjaan impianmu atau talent terbaik untuk bisnismu. Platform kolaborasi berbasis reputasi untuk freelancer dan UMKM Indonesia." />
+    <meta property="og:url" content="{{ url()->current() }}" />
+    <meta property="og:image" content="{{ asset('img/loggo.webp') }}" />
+    <meta property="og:site_name" content="Bangsal" />
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta property="og:locale" content="id_ID">
 
     {{-- Twitter / X Card --}}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="@yield('twitter_title', 'Default Twitter Title')" />
-    <meta name="twitter:description" content="@yield('twitter_description', 'Default Twitter Description')" />
-    <meta name="twitter:image" content="@yield('twitter_image', asset('img/default.webp'))" />
+    <meta name="twitter:title" content="Bangsal — Kolaborasi Talent & UMKM Indonesia" />
+    <meta name="twitter:description"
+        content="Temukan kerjaan impianmu atau talent terbaik untuk bisnismu. Platform kolaborasi berbasis reputasi untuk freelancer dan UMKM Indonesia." />
+    <meta name="twitter:image" content="{{ asset('img/loggo.webp') }}" />
 
     {{-- Favicon --}}
     <link rel="icon" href="{{ asset('img/loggo.webp') }}">

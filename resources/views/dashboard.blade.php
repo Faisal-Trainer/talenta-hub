@@ -1,4 +1,32 @@
 <x-app-layout>
+
+    @section('title', 'Faisal Yusra | Web Developer & Digital Consultant Bukittinggi')
+    @section('meta_description',
+        'Jasa web development & digital consulting untuk UMKM. Membangun solusi digital yang
+        relevan dan berkelanjutan. Konsultasi gratis!')
+    @section('meta_keywords', 'web developer Bukittinggi,web app,digital consultant UMKM, jasa website, talent')
+    @section('canonical', url()->current())
+    <meta name="author" content="Muhammad Faisal Alyusra">
+    <meta name="robots" content="index, follow">
+
+    {{-- OPEN GRAPH --}}
+    <meta property="og:type" content="website">
+    @section('og_title', 'Faisal Yusra | Web Developer & Digital Consultant Bukittinggi')
+    @section('og_description',
+        'Jasa web development & digital consulting untuk UMKM. Membangun solusi digital yang
+        relevan dan berkelanjutan. Konsultasi gratis')
+    @section('og_image', asset('img/profile.webp'))
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Faisal Yusra">
+
+    {{-- Twitter / X Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    @section('twitter_title', 'landing page — faisal yursa')
+    @section('twitter_description', 'Landing Page')
+    @section('twitter_image', asset('img/profile.webp'))
+
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
             {{ __('Dashboard') }}
@@ -21,25 +49,25 @@
                         class="h-20 w-20 rounded-full object-cover border-4 border-purple-200 shadow-md">
                     <div>
                         <h3 class="text-3xl font-bold text-gray-900">{{ $user->name }}
-                            @if ($user->role === 'admin')
+                            @if ($user->hasRole('admin'))
                                 <span
                                     class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full uppercase ml-2">Admin</span>
                             @endif
-                            @if ($user->role === 'umkm')
+                            @if ($user->hasRole('umkm'))
                                 <span
                                     class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full uppercase ml-2">UMKM</span>
                             @endif
-                            @if ($user->role === 'talent')
+                            @if ($user->hasRole('talent'))
                                 <span
                                     class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full uppercase ml-2">Talent</span>
                             @endif
                         </h3>
                         <p class="text-gray-600 font-medium">
-                            @if ($user->role === 'talent')
-                                {{ $user->talentProfile->headline ?? 'Freelancer Kreatif' }}
+                            @if ($user->hasRole('talent'))
+                                {{ $user->talentProfile?->headline ?? 'Freelancer Kreatif' }}
                             @endif
-                            @if ($user->role === 'umkm')
-                                {{ $user->umkmProfile->brand_name ?? 'Pelaku Usaha' }}
+                            @if ($user->hasRole('umkm'))
+                                {{ $user->umkmProfile?->brand_name ?? 'Pelaku Usaha' }}
                             @endif
                         </p>
                     </div>
@@ -114,14 +142,17 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Left Main Panel -->
                 <div class="col-span-1 lg:col-span-2 space-y-6">
-                    @if ($user->role === 'umkm')
+                    @if ($user->hasRole('umkm'))
                         <!-- UMKM Panel: Active Projects -->
                         <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-lg border border-white/60 p-6">
                             <div class="flex justify-between items-center mb-6">
                                 <h3 class="text-xl font-bold text-gray-800">Project Saya</h3>
-                                <button
-                                    class="text-sm bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition shadow-md">Buat
-                                    Lowongan</button>
+                                @can('create-projects')
+                                    <a href="{{ route('projects.create') }}"
+                                        class="text-sm bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition shadow-md">
+                                        Buat Lowongan
+                                    </a>
+                                @endcan
                             </div>
 
                             @forelse($projects as $project)
@@ -153,7 +184,7 @@
                         </div>
                     @endif
 
-                    @if ($user->role === 'talent')
+                    @if ($user->hasRole('talent'))
                         <!-- Talent Panel: Job Recommendations -->
                         <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-lg border border-white/60 p-6">
                             <div class="flex justify-between items-center mb-6">
@@ -167,7 +198,7 @@
                                     <div class="flex justify-between items-start">
                                         <div>
                                             <p class="text-xs text-indigo-600 font-semibold mb-1">
-                                                {{ $project->umkm->umkmProfile->brand_name ?? 'UMKM' }}</p>
+                                                {{ $project->umkm?->umkmProfile?->brand_name ?? 'UMKM' }}</p>
                                             <h4 class="font-bold text-gray-900 text-lg mb-2">{{ $project->title }}</h4>
                                             <p class="text-sm text-gray-600 line-clamp-2 mb-3">
                                                 {{ $project->description }}</p>
@@ -208,14 +239,24 @@
                             @endforelse
                         </div>
                     @endif
-                    @if ($user->role === 'admin')
+                    @if ($user->hasRole('admin'))
                         <!-- Admin Panel: Platform Statistics -->
-                        <div class="bg-white/90 backdrop-blur-xl rounded-3xl shadow-lg border border-purple-500/20 p-6">
+                        <div
+                            class="bg-white/90 backdrop-blur-xl rounded-3xl shadow-lg border border-purple-500/20 p-6">
                             <div class="flex justify-between items-center mb-6">
                                 <h3 class="text-xl font-bold text-gray-800">Statistik Platform</h3>
-                                <button
-                                    class="text-sm bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-xl transition shadow-md">Rule
-                                    Engine</button>
+                                <div>
+                                    @can('approve-projects')
+                                        <a href="{{ route('admin.projects.pending') }}"
+                                            class="text-sm bg-rose-600 hover:bg-rose-700 text-white py-2 px-4 rounded-xl transition shadow-md mr-2">
+                                            Moderasi Project
+                                        </a>
+                                    @endcan
+                                    <button
+                                        class="text-sm bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-xl transition shadow-md">
+                                        Rule Engine
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
@@ -272,7 +313,7 @@
                         <p class="text-xs text-gray-500 mb-6">Tukar Merit dengan benefit eksklusif platform.</p>
 
                         <div class="space-y-4">
-
+                            @forelse($benefits as $benefit)
                             <div
                                 class="bg-linear-to-br from-gray-50 to-white p-4 rounded-2xl border border-gray-100 hover:shadow-md transition">
                                 <div class="flex items-center space-x-3 mb-2">
@@ -283,14 +324,17 @@
                                             </path>
                                         </svg>
                                     </div>
-                                    <h5 class="font-bold text-gray-800 text-sm">name</h5>
+                                    <h5 class="font-bold text-gray-800 text-sm">{{ $benefit->name }}</h5>
                                 </div>
-                                <p class="text-xs text-gray-500 mb-3">description </p>
+                                <p class="text-xs text-gray-500 mb-3">{{ $benefit->description }}</p>
                                 <button
                                     class="w-full text-center text-sm font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 py-2 rounded-xl transition flex justify-center items-center gap-2">
-                                    Tukar 200 Merit
+                                    Tukar {{ $benefit->cost_merit }} Merit
                                 </button>
                             </div>
+                            @empty
+                            <p class="text-xs text-gray-500 italic text-center py-4">Belum ada benefit yang tersedia.</p>
+                            @endforelse
                         </div>
                     </div>
                 </div>

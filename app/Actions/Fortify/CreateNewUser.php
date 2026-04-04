@@ -23,7 +23,10 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => $this->passwordRules(),
-            'role' => ['required', 'in:talent,umkm'],
+            'whatsapp_number' => ['required', 'string', 'max:20'],
+            'role' => ['required', 'string', 'in:talent,umkm'],
+            'headline' => ['nullable', 'required_if:role,talent', 'string', 'max:255'],
+            'brand_name' => ['nullable', 'required_if:role,umkm', 'string', 'max:255'],
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
         ])->validate();
 
@@ -31,13 +34,21 @@ class CreateNewUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'role' => $input['role'],
+            'whatsapp_number' => $input['whatsapp_number'],
         ]);
 
+        $user->assignRole($input['role']);
+
         if ($input['role'] === 'talent') {
-            \App\Models\TalentProfile::create(['user_id' => $user->id]);
+            \App\Models\TalentProfile::create([
+                'user_id' => $user->id,
+                'headline' => $input['headline'] ?? null
+            ]);
         } else {
-            \App\Models\UmkmProfile::create(['user_id' => $user->id]);
+            \App\Models\UmkmProfile::create([
+                'user_id' => $user->id,
+                'brand_name' => $input['brand_name'] ?? null
+            ]);
         }
 
         \App\Models\Wallet::create(['user_id' => $user->id, 'type' => 'merit', 'balance' => 0]);

@@ -4,7 +4,7 @@
             <h2 class="font-semibold text-2xl text-gray-800 dark:text-gray-200 leading-tight">
                 {{ __('Explore Projects') }}
             </h2>
-            @if (auth()->user()->role === 'umkm')
+            @if (auth()->check() && auth()->user()->hasRole('umkm'))
                 <div class="mt-4 md:mt-0">
                     <a href="#"
                         class="inline-flex items-center px-4 py-2 bg-(--color-primary-600) hover:bg-(--color-primary-500) text-white text-sm font-medium rounded-xl shadow-lg shadow-purple-500/30 transition-all duration-300 transform hover:scale-105">

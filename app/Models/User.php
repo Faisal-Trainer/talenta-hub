@@ -10,6 +10,8 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
@@ -17,6 +19,7 @@ class User extends Authenticatable
 
     /** @use HasFactory<UserFactory> */
     use HasFactory;
+    use HasRoles;
 
     use HasProfilePhoto;
     use Notifiable;
@@ -31,7 +34,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'whatsapp_number',
         'exp',
         'level'
     ];
@@ -87,15 +90,17 @@ class User extends Authenticatable
         return $this->hasMany(Wallet::class);
     }
 
-    public function getMeritBalanceAttribute()
+    protected function meritBalance(): Attribute
     {
-        $wallet = $this->wallets()->where('type', 'merit')->first();
-        return $wallet ? $wallet->balance : 0;
+        return Attribute::make(
+            get: fn () => $this->wallets()->where('type', 'merit')->first()?->balance ?? 0
+        );
     }
 
-    public function getCashBalanceAttribute()
+    protected function cashBalance(): Attribute
     {
-        $wallet = $this->wallets()->where('type', 'cash')->first();
-        return $wallet ? $wallet->balance : 0;
+        return Attribute::make(
+            get: fn () => $this->wallets()->where('type', 'cash')->first()?->balance ?? 0
+        );
     }
 }

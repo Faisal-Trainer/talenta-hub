@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use app\Models\User;
 
 Route::get('/', function () {
@@ -13,14 +14,16 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        $user = auth()->user();
+        $user = Auth::user();
         $user->load(['talentProfile', 'umkmProfile', 'wallets', 'talentProfile.user', 'umkmProfile.user']);
         
-        $projects = [];
-        if ($user->role === 'umkm') {
-            $projects = \App\Models\Project::where('umkm_id', $user->id)->withCount('applications')->latest()->take(5)->get();
-        } else if ($user->role === 'talent') {
-            $projects = \App\Models\Project::where('status', 'published')->latest()->take(5)->get();
+        $projects = match(true) {
+            $user->hasRole('umkm') => \App\Models\Project::where('umkm_id', $user->id)->withCount('applications')->latest()->take(5)->get(),
+            $user->hasRole('talent') => \App\Models\Project::where('status', 'published')->latest()->take(5)->get(),
+            default => collect([]),
+        };
+
+        if ($user->hasRole('talent')) {
             $myApplications = \App\Models\ProjectApplication::where('talent_id', $user->id)->with('project')->take(5)->get();
         }
 
@@ -35,8 +38,23 @@ Route::middleware([
     Route::get('/about', function () {
         return view('pages.about');
     })->name('about');
-    Route::get('/project', function () {
-        return view('pages.projects.index');
-    })->name('project');
+    
+    // Map /project to the controller
+    Route::get('/project', [\App\Http\Controllers\ProjectController::class, 'index'])->name('project');
     Route::get('/projects', [\App\Http\Controllers\ProjectController::class, 'index'])->name('projects.index');
+    
+    // UMKM Routes for Projects
+    Route::middleware(['can:create-projects'])->group(function () {
+        Route::get('/projects/create', [\App\Http\Controllers\ProjectController::class, 'create'])->name('projects.create');
+        Route::post('/projects', [\App\Http\Controllers\ProjectController::class, 'store'])->name('projects.store');
+    });
+
+    // Admin Routes
+    Route::middleware(['can:approve-projects'])->group(function () {
+        Route::get('/admin/projects/pending', \App\Livewire\Admin\ProjectApproval::class)->name('admin.projects.pending');
+    });
+
+    Route::middleware([\App\Http\Middleware\CheckAdminRole::class])->group(function () {
+        Route::get('/admin/users', \App\Livewire\Admin\UserList::class)->name('admin.users.index');
+    });
 });
