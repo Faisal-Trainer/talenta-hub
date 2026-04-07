@@ -9,7 +9,13 @@ class ProjectApplication extends Model
 {
     use HasFactory;
     
-    protected $guarded = [];
+    protected $fillable = [
+        'project_id',
+        'talent_id',
+        'status',
+        'is_direct_invite',
+        'message'
+    ];
 
     public function project()
     {

@@ -57,4 +57,10 @@ Route::middleware([
     Route::middleware([\App\Http\Middleware\CheckAdminRole::class])->group(function () {
         Route::get('/admin/users', \App\Livewire\Admin\UserList::class)->name('admin.users.index');
     });
+
+    // Talent Profile Route
+    Route::get('/talents/{user}', [\App\Http\Controllers\TalentController::class, 'show'])->name('talents.show');
+
+    // Exam System Route
+    Route::get('/exams/{exam}', [\App\Http\Controllers\ExamController::class, 'show'])->name('exams.show');
 });

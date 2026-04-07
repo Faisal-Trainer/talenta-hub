@@ -19,4 +19,9 @@ class TalentProfile extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function isComplete(): bool
+    {
+        return !empty($this->headline) && !empty($this->bio) && !empty($this->location);
+    }
 }

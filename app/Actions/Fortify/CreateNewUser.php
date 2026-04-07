@@ -51,7 +51,7 @@ class CreateNewUser implements CreatesNewUsers
             ]);
         }
 
-        \App\Models\Wallet::create(['user_id' => $user->id, 'type' => 'merit', 'balance' => 0]);
+        \App\Models\Wallet::create(['user_id' => $user->id, 'type' => 'merit', 'balance' => 100]);
         \App\Models\Wallet::create(['user_id' => $user->id, 'type' => 'cash', 'balance' => 0]);
 
         return $user;
