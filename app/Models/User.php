@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -13,7 +13,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens;
 
@@ -36,7 +36,9 @@ class User extends Authenticatable
         'password',
         'whatsapp_number',
         'exp',
-        'level'
+        'level',
+        'otp_code',
+        'otp_expires_at',
     ];
 
     /**
@@ -70,7 +72,48 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'otp_expires_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Generate a new 6-digit OTP for the user.
+     */
+    public function generateOtp(): string
+    {
+        $otp = (string) rand(100000, 999999);
+        
+        $this->update([
+            'otp_code' => $otp,
+            'otp_expires_at' => now()->addMinutes(10),
+        ]);
+
+        return $otp;
+    }
+
+    /**
+     * Verify the provided OTP code.
+     */
+    public function verifyOtp(string $code): bool
+    {
+        if ($this->otp_code === $code && $this->otp_expires_at && $this->otp_expires_at->isFuture()) {
+            $this->markEmailAsVerified();
+            $this->update([
+                'otp_code' => null,
+                'otp_expires_at' => null,
+            ]);
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Send the email verification notification.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new \App\Notifications\VerifyEmailOTP($this->generateOtp()));
     }
     
     // Bangsal Relationships

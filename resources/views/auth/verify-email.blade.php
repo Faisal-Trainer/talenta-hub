@@ -5,26 +5,20 @@
         </x-slot>
 
         <div class="mb-4 text-sm text-gray-600">
-            {{ __('Before continuing, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
+            {{ __('Terima kasih telah mendaftar! Sebelum mulai, silakan verifikasi alamat email Anda dengan memasukkan kode OTP 6-digit yang baru saja kami kirimkan ke email Anda.') }}
         </div>
 
         @if (session('status') == 'verification-link-sent')
             <div class="mb-4 font-medium text-sm text-green-600">
-                {{ __('A new verification link has been sent to the email address you provided in your profile settings.') }}
+                {{ __('Kode OTP baru telah dikirim ke alamat email yang Anda berikan saat registrasi.') }}
             </div>
         @endif
 
-        <div class="mt-4 flex items-center justify-between">
-            <form method="POST" action="{{ route('verification.send') }}">
-                @csrf
+        <div class="mt-4">
+            @livewire('auth.verify-email-otp')
+        </div>
 
-                <div>
-                    <x-button type="submit">
-                        {{ __('Resend Verification Email') }}
-                    </x-button>
-                </div>
-            </form>
-
+        <div class="mt-4 flex items-center justify-between border-t pt-4">
             <div>
                 <a
                     href="{{ route('profile.show') }}"
